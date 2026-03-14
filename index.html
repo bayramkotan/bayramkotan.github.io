@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bayram Kotan — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #0d0d1a;
+      --bg2:       #1a1a2e;
+      --bg3:       #16213e;
+      --accent:    #4f8ef7;
+      --accent2:   #7c5cbf;
+      --text:      #e8e8f0;
+      --muted:     #8888aa;
+      --border:    #2a2a4a;
+      --card:      #12122a;
+      --glow:      rgba(79,142,247,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.4;
+    }
+
+    /* ─── GRID BG ─── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      background: rgba(13,13,26,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-logo span { color: var(--muted); }
+
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ─── LANG TOGGLE ─── */
+    .lang-toggle {
+      display: flex; align-items: center;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+    }
+    .lang-btn {
+      padding: 5px 12px;
+      cursor: pointer;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+    }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 0 clamp(1.5rem, 8vw, 7rem);
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    h1 .line2 { color: var(--accent); display: block; }
+
+    .hero-desc {
+      max-width: 560px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2.4rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+    }
+
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.75s forwards;
+    }
+    .badge {
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .badge.hi { border-color: var(--accent); color: var(--accent); }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.9s forwards;
+    }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: all 0.22s;
+      cursor: pointer; border: none; display: inline-block;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(79,142,247,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(79,142,247,0.55); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: pulse 2s infinite;
+    }
+    .scroll-hint::after {
+      content: '';
+      display: block; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+    }
+
+    /* ─── SECTION ─── */
+    section {
+      position: relative; z-index: 1;
+      padding: 5rem clamp(1.5rem, 8vw, 7rem);
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 3rem;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    /* ─── FILTER PILLS ─── */
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .filter-pill {
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(79,142,247,0.08);
+    }
+
+    /* ─── PROJECT GRID ─── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .proj-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      display: flex; flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .proj-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--card-accent, var(--accent));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .proj-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79,142,247,0.35);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(79,142,247,0.1);
+    }
+    .proj-card:hover::before { opacity: 1; }
+
+    .proj-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    .proj-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+    .proj-links { display: flex; gap: 0.5rem; }
+    .proj-link {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+    .proj-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(79,142,247,0.1); }
+
+    .proj-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+    .proj-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1.2rem;
+    }
+    .proj-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .proj-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: rgba(79,142,247,0.09);
+      color: var(--accent);
+      border: 1px solid rgba(79,142,247,0.2);
+    }
+    .proj-tag.alt {
+      background: rgba(124,92,191,0.09);
+      color: #a07cf7;
+      border-color: rgba(124,92,191,0.2);
+    }
+
+    .proj-meta {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .proj-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    .status-dot.active { background: #4ade80; }
+    .status-dot.done   { background: var(--accent); animation: none; }
+    .status-dot.wip    { background: #facc15; }
+
+    .proj-type-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-left: auto;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* ─── ABOUT SECTION ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .about-text strong { color: var(--text); }
+
+    .cert-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .cert-icon { font-size: 1.4rem; }
+    .cert-name { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+    .cert-org  { font-family: 'Space Mono', monospace; font-size: 0.62rem; color: var(--muted); }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      display: flex; flex-wrap: wrap; gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 4rem;
+    }
+    .stat-item {
+      flex: 1; min-width: 140px;
+      padding: 1.5rem 2rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      display: block;
+    }
+    .stat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem clamp(1.5rem, 8vw, 7rem);
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-left {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .footer-left span { color: var(--accent); }
+    .footer-links { display: flex; gap: 1.2rem; }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ─── GLOW ORBS ─── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none; z-index: 0;
+      opacity: 0.15;
+    }
+    .orb1 { width: 500px; height: 500px; background: #1e3a8a; top: -100px; right: -100px; }
+    .orb2 { width: 400px; height: 400px; background: #4c1d95; bottom: 200px; left: -150px; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.5; }
+    }
+
+    /* hidden card */
+    .proj-card.hidden { display: none; }
+
+    /* ─── LANG HIDE ─── */
+    [data-en], [data-tr] { transition: opacity 0.2s; }
+    body.lang-tr [data-en] { display: none; }
+    body.lang-en [data-tr] { display: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .project-grid { grid-template-columns: 1fr; }
+      .stats-bar { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+  <!-- AMBIENT ORBS -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <div class="nav-logo">bayramkotan<span>.github.io</span></div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#projects" data-en>Projects</a><a href="#projects" data-tr>Projeler</a></li>
+        <li><a href="#about" data-en>About</a><a href="#about" data-tr>Hakkımda</a></li>
+        <li><a href="https://github.com/bayramkotan" target="_blank">GitHub</a></li>
+      </ul>
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('tr')">TR</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="top">
+    <div class="hero-tag">
+      <span data-en>// Data & Cloud Architect · PhD</span>
+      <span data-tr>// Veri & Bulut Mimarı · Doktor</span>
+    </div>
+    <h1>
+      Bayram<br>
+      <span class="line2">Kotan</span>
+    </h1>
+    <p class="hero-desc">
+      <span data-en>Building intelligent systems at the intersection of cloud architecture, data science, and physics simulation. From enterprise infrastructure to interactive science apps.</span>
+      <span data-tr>Bulut mimarisi, veri bilimi ve fizik simülasyonlarının kesiştiği noktada akıllı sistemler inşa ediyorum. Kurumsal altyapıdan interaktif bilim uygulamalarına kadar.</span>
+    </p>
+    <div class="hero-badges">
+      <span class="badge hi">PMP®</span>
+      <span class="badge hi">Azure</span>
+      <span class="badge hi">CCNA</span>
+      <span class="badge hi">ISC² CC</span>
+      <span class="badge">Python</span>
+      <span class="badge">React</span>
+      <span class="badge">PySide6</span>
+      <span class="badge">Docker</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary" data-en>View Projects</a>
+      <a href="#projects" class="btn btn-primary" data-tr>Projeleri Gör</a>
+      <a href="https://github.com/bayramkotan" target="_blank" class="btn btn-ghost">GitHub →</a>
+    </div>
+    <div class="scroll-hint">
+      <span data-en>scroll</span><span data-tr>aşağı</span>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <section style="padding-top: 0;">
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-num">8+</span>
+        <span class="stat-label" data-en>Projects</span>
+        <span class="stat-label" data-tr>Proje</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label" data-en>Certifications</span>
+        <span class="stat-label" data-tr>Sertifika</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label" data-en>Years Experience</span>
+        <span class="stat-label" data-tr>Yıl Deneyim</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">PhD</span>
+        <span class="stat-label" data-en>Data Science</span>
+        <span class="stat-label" data-tr>Veri Bilimi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ─── -->
+  <section id="projects">
+    <div class="section-label">// 01</div>
+    <h2 class="section-title" data-en>Featured Projects</h2>
+    <h2 class="section-title" data-tr>Öne Çıkan Projeler</h2>
+    <p class="section-sub" data-en>Open-source tools, science apps, and research software — built in public.</p>
+    <p class="section-sub" data-tr>Açık kaynak araçlar, bilim uygulamaları ve araştırma yazılımları.</p>
+
+    <div class="filter-row">
+      <button class="filter-pill active" onclick="filterProjects('all')">
+        <span data-en>All</span><span data-tr>Tümü</span>
+      </button>
+      <button class="filter-pill" onclick="filterProjects('tool')">
+        <span data-en>Tools</span><span data-tr>Araçlar</span>
+      </button>
+      <button class="filter-pill" onclick="filterProjects('science')">
+        <span data-en>Science</span><span data-tr>Bilim</span>
+      </button>
+      <button class="filter-pill" onclick="filterProjects('ml')">ML / AI</button>
+      <button class="filter-pill" onclick="filterProjects('game')">
+        <span data-en>Game</span><span data-tr>Oyun</span>
+      </button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <!-- VenvStudio -->
+      <div class="proj-card" data-cat="tool" style="--card-accent:#4f8ef7">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(79,142,247,0.12)">🐍</div>
+          <div class="proj-links">
+            <a href="https://github.com/bayramkotan/VenvStudio" target="_blank" class="proj-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://pypi.org/project/venvstudio/" target="_blank" class="proj-link" title="PyPI">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L20 8.5v7L12 19.82 4 15.5v-7L12 4.18z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="proj-name">VenvStudio</div>
+        <div class="proj-desc">
+          <span data-en>PySide6-based Python virtual environment manager with a 5-theme system (Catppuccin Mocha, GitHub, VS Code, Nord, Latte), Starship preset preview, and HiDPI support. Available on PyPI.</span>
+          <span data-tr>5 tema sistemi (Catppuccin Mocha, GitHub, VS Code, Nord, Latte), Starship önizleme ve HiDPI desteğiyle PySide6 tabanlı Python sanal ortam yöneticisi. PyPI'de mevcut.</span>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">PySide6</span>
+          <span class="proj-tag">PyPI</span>
+          <span class="proj-tag alt">v1.3.45</span>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-status"><span class="status-dot active"></span><span data-en>Active</span><span data-tr>Aktif</span></span>
+          <span class="proj-type-badge" data-en>Desktop App</span>
+          <span class="proj-type-badge" data-tr>Masaüstü</span>
+        </div>
+      </div>
+
+      <!-- CodeReady -->
+      <div class="proj-card" data-cat="tool" style="--card-accent:#7c5cbf">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(124,92,191,0.12)">⚙️</div>
+          <div class="proj-links">
+            <a href="https://github.com/bayramkotan/CodeReady" target="_blank" class="proj-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="proj-name">CodeReady</div>
+        <div class="proj-desc">
+          <span data-en>Cross-platform developer environment setup tool with PowerShell & Bash scripts. Supports 39 languages, 23 IDEs, and 15 profiles. Winget → Scoop → Chocolatey priority on Windows; apt → flatpak → snap on Linux.</span>
+          <span data-tr>PowerShell ve Bash scriptleriyle çapraz platform geliştirici ortamı kurulum aracı. 39 dil, 23 IDE ve 15 profil desteği.</span>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">PowerShell</span>
+          <span class="proj-tag">Bash</span>
+          <span class="proj-tag">Windows</span>
+          <span class="proj-tag alt">Linux</span>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-status"><span class="status-dot active"></span><span data-en>Active</span><span data-tr>Aktif</span></span>
+          <span class="proj-type-badge">CLI Tool</span>
+        </div>
+      </div>
+
+      <!-- DarkFlow -->
+      <div class="proj-card" data-cat="science" style="--card-accent:#818cf8">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(129,140,248,0.12)">🌌</div>
+          <div class="proj-links">
+            <a href="https://github.com/bayramkotan/darkflow" target="_blank" class="proj-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://bayramkotan.github.io/darkflow" target="_blank" class="proj-link" title="Live">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="proj-name">DarkFlow</div>
+        <div class="proj-desc">
+          <span data-en>GNN-accelerated dark matter N-body emulator. Features Barnes-Hut gravity, NFW profiling, adaptive Leapfrog++, SPH thermodynamics, and Hubble expansion (Planck 2018) with 6 simulation presets.</span>
+          <span data-tr>GNN hızlandırmalı karanlık madde N-cisim emülatörü. Barnes-Hut yerçekimi, NFW profili, adaptif Leapfrog++, SPH termodinamiği ve Hubble genişlemesi (Planck 2018).</span>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">JavaScript</span>
+          <span class="proj-tag alt">Physics</span>
+          <span class="proj-tag alt">GNN</span>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-status"><span class="status-dot done"></span><span data-en>Live</span><span data-tr>Canlı</span></span>
+          <span class="proj-type-badge" data-en>Web App</span>
+          <span class="proj-type-badge" data-tr>Web Uygulaması</span>
+        </div>
+      </div>
+
+      <!-- SubAtomic -->
+      <div class="proj-card" data-cat="science" style="--card-accent:#38bdf8">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(56,189,248,0.12)">⚛️</div>
+          <div class="proj-links">
+            <a href="https://github.com/bayramkotan/SubAtomic" target="_blank" class="proj-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://bayramkotan.github.io/SubAtomic" target="_blank" class="proj-link" title="Live">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="proj-name">SubAtomic</div>
+        <div class="proj-desc">
+          <span data-en>Interactive particle physics education app with 4 Canvas/JS modules — Standard Model table, Feynman diagram renderer, decay chain visualizer, and LHC ring simulator. Deployed on GitHub Pages.</span>
+          <span data-tr>4 Canvas/JS modüllü interaktif parçacık fiziği eğitim uygulaması — Standart Model tablosu, Feynman diyagramı oluşturucu, bozunma zinciri görselleştirici ve LHC halkası simülatörü.</span>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">JavaScript</span>
+          <span class="proj-tag">Canvas</span>
+          <span class="proj-tag alt">Physics</span>
+          <span class="proj-tag alt">Education</span>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-status"><span class="status-dot done"></span><span data-en>Live</span><span data-tr>Canlı</span></span>
+          <span class="proj-type-badge" data-en>Web App</span>
+          <span class="proj-type-badge" data-tr>Web Uygulaması</span>
+        </div>
+      </div>
+
+      <!-- Diagonal Lattice Theorem -->
+      <div class="proj-card" data-cat="science" style="--card-accent:#fb923c">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(251,146,60,0.12)">🔢</div>
+          <div class="proj-links">
+            <a href="https://github.com/bayramkotan/diagonal-lattice-theorem" target="_blank" class="proj-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://bayramkotan.github.io/diagonal-lattice-theorem" target="_blank" class="proj-link" title="Live">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="proj-name">Diagonal Lattice Theorem</div>
+        <div class="proj-desc">
+          <span data-en>React + Vite rebuild of a 2009 VB6 theorem visualizer from Istanbul University. Formula: f(m,n) = m + n − gcd(m,n). Visualizes lattice diagonal traversal patterns interactively.</span>
+          <span data-tr>İstanbul Üniversitesi'nden 2009 VB6 teorem görselleştiricisinin React + Vite ile yeniden yazılmış hali. Formül: f(m,n) = m + n − gcd(m,n).</span>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">Vite</span>
+          <span class="proj-tag alt">Math</span>
+          <span class="proj-tag alt">GitHub Pages</span>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-status"><span class="status-dot done"></span><span data-en>Live</span><span data-tr>Canlı</span></span>
+          <span class="proj-type-badge" data-en>Web App</span>
+          <span class="proj-type-badge" data-tr>Web Uygulaması</span>
+        </div>
+      </div>
+
+      <!-- BeeFree -->
+      <div class="proj-card" data-cat="game" style="--card-accent:#facc15">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(250,204,21,0.12)">🐝</div>
+          <div class="proj-links">
+            <a href="https://github.com/bayramkotan/BeeFree" target="_blank" class="proj-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="proj-name">BeeFree</div>
+        <div class="proj-desc">
+          <span data-en>Mobile 3D side-scrolling action-adventure game built with Unreal Engine 5.5 + C++ for Android/iOS. Full GDD, 29-file C++ project structure, and Git LFS configured for large binary assets.</span>
+          <span data-tr>Android/iOS için Unreal Engine 5.5 + C++ ile geliştirilmiş 3D yan kaydırmalı aksiyon-macera mobil oyunu. Tam GDD ve 29 dosyalı C++ proje yapısı.</span>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">UE5.5</span>
+          <span class="proj-tag">C++</span>
+          <span class="proj-tag alt">Android</span>
+          <span class="proj-tag alt">iOS</span>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-status"><span class="status-dot wip"></span><span data-en>In Progress</span><span data-tr>Devam Ediyor</span></span>
+          <span class="proj-type-badge" data-en>Mobile Game</span>
+          <span class="proj-type-badge" data-tr>Mobil Oyun</span>
+        </div>
+      </div>
+
+      <!-- Financial Crisis Prediction -->
+      <div class="proj-card" data-cat="ml" style="--card-accent:#34d399">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(52,211,153,0.12)">📊</div>
+          <div class="proj-links">
+            <a href="https://github.com/bayramkotan/financial-crisis-prediction-nlp-ts-ml-dl-transformers" target="_blank" class="proj-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="proj-name">Financial Crisis Prediction</div>
+        <div class="proj-desc">
+          <span data-en>PhD thesis — Multi-modal financial crisis forecasting combining NLP, time series analysis, ML, deep learning, and transformer architectures. Provides early warning signals for market disruptions.</span>
+          <span data-tr>Doktora tezi — NLP, zaman serisi analizi, ML, derin öğrenme ve transformer mimarilerini birleştiren çok modlu finansal kriz tahmini sistemi.</span>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">Transformers</span>
+          <span class="proj-tag">LSTM</span>
+          <span class="proj-tag alt">NLP</span>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-status"><span class="status-dot done"></span><span data-en>Research</span><span data-tr>Araştırma</span></span>
+          <span class="proj-type-badge" data-en>PhD Thesis</span>
+          <span class="proj-type-badge" data-tr>Doktora Tezi</span>
+        </div>
+      </div>
+
+      <!-- Network Anomaly -->
+      <div class="proj-card" data-cat="ml" style="--card-accent:#f472b6">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(244,114,182,0.12)">🔐</div>
+          <div class="proj-links">
+            <a href="https://github.com/bayramkotan/Network-Anomaly-Management-System-and-Comparative-Analysis-with-Deep-Learning" target="_blank" class="proj-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="proj-name">Network Anomaly Detection</div>
+        <div class="proj-desc">
+          <span data-en>MSc thesis (2019) — Network traffic classification system using the NSL-KDD dataset. Compares 6 ML algorithms (MLP, SVM, Decision Tree, Random Forest, Logistic Regression, Gaussian NB) for DoS, Probe, R2L, U2R attack detection.</span>
+          <span data-tr>Yüksek lisans tezi (2019) — NSL-KDD veri seti kullanarak ağ trafiği sınıflandırma sistemi. DoS, Probe, R2L, U2R saldırı tespiti için 6 ML algoritmasının karşılaştırması.</span>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">Keras</span>
+          <span class="proj-tag">Scikit-learn</span>
+          <span class="proj-tag alt">NSL-KDD</span>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-status"><span class="status-dot done"></span><span data-en>Research</span><span data-tr>Araştırma</span></span>
+          <span class="proj-type-badge" data-en>MSc Thesis</span>
+          <span class="proj-type-badge" data-tr>Yüksek Lisans</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about">
+    <div class="section-label">// 02</div>
+    <h2 class="section-title" data-en>About</h2>
+    <h2 class="section-title" data-tr>Hakkımda</h2>
+    <p class="section-sub" data-en>Architect by day, open-source builder by night.</p>
+    <p class="section-sub" data-tr>Gündüzleri mimar, geceleri açık kaynak geliştiricisi.</p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-en>
+          I'm a <strong>PhD Data & Cloud Architect</strong> with over a decade of experience designing scalable enterprise systems across Azure, AWS, and GCP. My doctoral research focused on financial crisis prediction using a multi-modal approach combining NLP, time series analysis, and transformer architectures.
+        </p>
+        <p data-tr>
+          Azure, AWS ve GCP üzerinde ölçeklenebilir kurumsal sistemler tasarlayan <strong>Doktor Veri & Bulut Mimarıyım</strong>. Doktora araştırmam; NLP, zaman serisi analizi ve transformer mimarilerini birleştiren çok modlu bir yaklaşımla finansal kriz tahmini üzerine yoğunlaştı.
+        </p>
+        <p data-en>
+          Beyond enterprise work, I maintain a passion for <strong>modernizing classic physics simulations</strong> — rebuilding 2004–2009 Visual Basic 6.0 projects from Istanbul University into interactive React web apps. Science should be accessible and beautiful.
+        </p>
+        <p data-tr>
+          Kurumsal çalışmaların ötesinde, <strong>klasik fizik simülasyonlarını modernize etme</strong> konusunda büyük bir tutku taşıyorum — İstanbul Üniversitesi'nden 2004–2009 Visual Basic 6.0 projelerini interaktif React web uygulamalarına dönüştürüyorum.
+        </p>
+      </div>
+      <div>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <span class="cert-icon">📋</span>
+            <div><div class="cert-name">PMP®</div><div class="cert-org">PMI</div></div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">☁️</span>
+            <div><div class="cert-name">Azure</div><div class="cert-org">Microsoft</div></div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🌐</span>
+            <div><div class="cert-name">CCNA</div><div class="cert-org">Cisco</div></div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🔒</span>
+            <div><div class="cert-name">CC</div><div class="cert-org">ISC²</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-left">
+      <span>bayramkotan</span>.github.io — built with <span>♥</span> & HTML
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/bayramkotan" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/bayramkotan/" target="_blank">LinkedIn</a>
+      <a href="https://orcid.org/0000-0002-3166-979X" target="_blank">ORCID</a>
+    </div>
+  </footer>
+
+  <script>
+    // ─── LANG TOGGLE ───
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+    }
+
+    // ─── PROJECT FILTER ───
+    function filterProjects(cat) {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.querySelectorAll('.proj-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // ─── SCROLL ANIMATION ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.proj-card').forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = `opacity 0.5s ${i * 0.07}s, transform 0.5s ${i * 0.07}s, border-color 0.25s, box-shadow 0.25s`;
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
