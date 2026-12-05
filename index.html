@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Bayram Kotan</title>
-<meta name="description" content="Software for reading, learning and thinking: isnady, dictz, BoardCraft, lugaty, qubitz, neurz and open-source tools by Bayram Kotan."/>
+<meta name="description" content="Software for reading, learning and thinking: isnady, dictz, BoardCraft, lugaty, qubitz, neurz, mindz and open-source tools by Bayram Kotan."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -169,6 +169,14 @@ section{border-top:1px solid var(--line);padding:4.5rem 0}
 .models span{padding:3px 8px;border-radius:5px;font-size:.66rem;color:var(--ink3);border:1px solid var(--line)}
 .models .on{color:var(--a);border-color:color-mix(in srgb,var(--a) 45%,var(--line));background:color-mix(in srgb,var(--a) 8%,var(--win));font-weight:600}
 
+/* mindz */
+.s-mindz{--a:#047857}
+.mz{padding:14px 14px 12px}
+.mz .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0 4px}
+.mz .grid i{display:block;aspect-ratio:1;border-radius:4px;background:color-mix(in srgb,var(--a) var(--k),var(--win))}
+.mz .words{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.mz .words span{font:.6rem var(--mono);color:var(--ink3);text-align:center;overflow:hidden;white-space:nowrap}
+
 /* boardcraft */
 .s-boardcraft{--a:#a85a07}
 .bc{padding:2px 8px 12px}
@@ -290,6 +298,7 @@ body.en [data-tr]{display:none!important}
     <a class="ix" role="listitem" href="#lugaty"><b>lugaty</b><span data-en>Arabic, Ottoman, Persian dictionary</span><span data-tr>Arapça, Osmanlıca, Farsça sözlük</span><i>Mobile</i><em class="paid" data-en>Paid</em><em class="paid" data-tr>Ücretli</em></a>
     <a class="ix" role="listitem" href="#qubitz"><b>qubitz</b><span data-en>Quantum computing, visually</span><span data-tr>Görsel kuantum bilişim</span><i>Desktop</i><em class="free" data-en>Free</em><em class="free" data-tr>Ücretsiz</em></a>
     <a class="ix" role="listitem" href="#neurz"><b>neurz</b><span data-en>Neural networks, step by step</span><span data-tr>Adım adım sinir ağları</span><i>Desktop</i><em class="free" data-en>Free</em><em class="free" data-tr>Ücretsiz</em></a>
+    <a class="ix" role="listitem" href="#mindz"><b>mindz</b><span data-en>AI from regression to Transformers</span><span data-tr>Regresyondan Transformer'a yapay zekâ</span><i>Desktop</i><em class="free" data-en>Free</em><em class="free" data-tr>Ücretsiz</em></a>
   </div>
 </header>
 
@@ -473,6 +482,30 @@ body.en [data-tr]{display:none!important}
               <div class="models"><span>RNN</span><span class="on">LSTM</span><span>GRU</span><span>CNN</span></div>
               <svg id="net" viewBox="0 0 400 190" aria-hidden="true"></svg>
               <div class="play"><div class="btn-p"></div><div class="trk"><i></i></div><span>step 3 / 8</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prod" id="mindz">
+        <div>
+          <h3>mindz</h3>
+          <a class="dom" href="https://github.com/bayramkotan/mindz" target="_blank" rel="noopener">github.com/bayramkotan/mindz</a>
+          <p data-en>Learn AI by watching it think. Seventeen lessons, from linear regression and decision trees to attention, Transformer blocks, Q-learning and diffusion, each a real computation you can play, pause and scrub. In ten languages.</p>
+          <p data-tr>Yapay zekâyı düşünürken izleyerek öğren. Doğrusal regresyon ve karar ağaçlarından attention, Transformer blokları, Q-learning ve difüzyona kadar on yedi ders; her biri oynatılabilen, durdurulabilen, ileri geri sarılabilen gerçek bir hesap. On dilde.</p>
+          <div class="eds">
+            <div class="ed"><b>Desktop</b><span>Windows, Linux, macOS</span><u class="free" data-en>Free, open source</u><u class="free" data-tr>Ücretsiz, açık kaynak</u></div>
+          </div>
+          <a class="get alt" href="https://github.com/bayramkotan/mindz" target="_blank" rel="noopener" data-en>View on GitHub</a><a class="get alt" href="https://github.com/bayramkotan/mindz" target="_blank" rel="noopener" data-tr>GitHub'da gör</a>
+        </div>
+        <div class="stage s-mindz">
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><span>mindz</span></div>
+            <div class="mz">
+              <div class="models"><span>ML</span><span>DL</span><span>NLP</span><span class="on">Transformer</span><span>RL</span></div>
+              <div class="words"><span>the</span><span>cat</span><span>drank</span><span>milk</span><span>it</span><span>was</span></div>
+              <div class="grid"><i style="--k:81%"></i><i style="--k:20%"></i><i style="--k:12%"></i><i style="--k:16%"></i><i style="--k:12%"></i><i style="--k:12%"></i><i style="--k:24%"></i><i style="--k:73%"></i><i style="--k:32%"></i><i style="--k:12%"></i><i style="--k:16%"></i><i style="--k:12%"></i><i style="--k:16%"></i><i style="--k:57%"></i><i style="--k:65%"></i><i style="--k:40%"></i><i style="--k:12%"></i><i style="--k:16%"></i><i style="--k:12%"></i><i style="--k:16%"></i><i style="--k:24%"></i><i style="--k:77%"></i><i style="--k:32%"></i><i style="--k:16%"></i><i style="--k:16%"></i><i style="--k:77%"></i><i style="--k:16%"></i><i style="--k:28%"></i><i style="--k:32%"></i><i style="--k:12%"></i><i style="--k:65%"></i><i style="--k:12%"></i><i style="--k:16%"></i><i style="--k:16%"></i><i style="--k:24%"></i><i style="--k:49%"></i></div>
+              <div class="play"><div class="btn-p"></div><div class="trk"><i></i></div><span>softmax(QKᵀ/√d)·V</span></div>
             </div>
           </div>
         </div>
