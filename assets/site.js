@@ -19,20 +19,37 @@
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
   setLang(lang);
 
-  /* shots that fail to load */
-  document.querySelectorAll('img[data-shot]').forEach(function(img){
-    img.addEventListener('error',function(){
-      var host=img.parentElement;
-      if(host.classList.contains('shots')){
-        if(!host.querySelector('.ghost')){
-          var g=document.createElement('div');g.className='ghost';
-          g.innerHTML='<i></i><b>'+(img.dataset.app||'')+'<small>'+(lang==='tr'?'Ekran görüntüsü yakında':'Screenshot coming soon')+'</small></b>';
-          host.appendChild(g);
-        }
-      }
-      img.remove();
+  /* screenshots: remove the ones that fail, show a frame if none are left */
+  function ghost(host){
+    if(host.querySelector('.ghost'))return;
+    var g=document.createElement('div');g.className='ghost';
+    g.innerHTML='<i></i><b>'+(host.dataset.app||'')+'<small>'+(lang==='tr'?'Ekran görüntüsü yakında':'Screenshots coming soon')+'</small></b>';
+    host.appendChild(g);
+  }
+  function track(host){
+    var imgs=host.querySelectorAll('img[data-shot]'),left=imgs.length;
+    if(!left){ghost(host);return}
+    imgs.forEach(function(img){
+      function fail(){img.remove();left--;if(left<=0)ghost(host)}
+      img.addEventListener('error',fail);
+      if(img.complete&&img.naturalWidth===0)fail();
     });
-  });
+  }
+  document.querySelectorAll('.stage,.dimg,.shots:not([data-manifest])').forEach(track);
+  var mh=document.querySelectorAll('.shots[data-manifest]');
+  if(mh.length){
+    fetch('/assets/shots/manifest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(m){
+      mh.forEach(function(h){
+        var list=(m&&m[h.dataset.manifest])||[];
+        list=list.slice(0,3);
+        h.style.setProperty('--n',list.length||1);
+        list.forEach(function(f){
+          var i=document.createElement('img');i.src='/assets/shots/'+f;i.alt=h.dataset.app+' screenshot';i.loading='lazy';i.setAttribute('data-shot','');h.appendChild(i);
+        });
+        track(h);
+      });
+    });
+  }
 
   /* free page filter */
   var fb=document.querySelectorAll('.filter button');
