@@ -3,27 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bayram Kotan — apps for reading, learning and thinking</title>
-<meta name="description" content="Mobile apps and free tools by Bayram Kotan: isnady, dictz, BoardCraft, lugaty, qubitz, neurz and more.">
+<title>Bayram Kotan — Data and Cloud Architect</title>
+<meta name="description" content="Bayram Kotan is a Data and Cloud Architect in Ankara, Turkey, with a PhD in Data Science. Azure and AWS, data pipelines, business intelligence, network security and applied machine learning.">
 <meta name="theme-color" content="#15171b">
 <link rel="canonical" href="https://bayramkotan.com/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Bayram Kotan — apps for reading, learning and thinking">
-<meta property="og:description" content="Mobile apps and free tools by Bayram Kotan: isnady, dictz, BoardCraft, lugaty, qubitz, neurz and more.">
+<meta property="og:title" content="Bayram Kotan — Data and Cloud Architect">
+<meta property="og:description" content="Bayram Kotan is a Data and Cloud Architect in Ankara, Turkey, with a PhD in Data Science. Azure and AWS, data pipelines, business intelligence, network security and applied machine learning.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bayramkotan.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bayram Kotan","url":"https://bayramkotan.com","jobTitle":"Data and Cloud Architect","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"sameAs":["https://github.com/bayramkotan","https://www.linkedin.com/in/bayramkotan/","https://orcid.org/0000-0002-3166-979X"]}</script>
 </head><body class="en">
 <a class="skip" href="#main"><span data-en>Skip to content</span><span data-tr>İçeriğe geç</span></a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#15171b"/><text x="32" y="43" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="30" fill="#fafaf9" letter-spacing="-2">bk</text></svg><span>Bayram Kotan</span></a>
   <ul class="tabs">
-    <li><a href="/#apps" aria-current="page"><span data-en>Apps</span><span data-tr>Uygulamalar</span></a></li>
-    <li><a href="/free.html"><span data-en>Free apps</span><span data-tr>Ücretsiz uygulamalar</span></a></li>
     <li><a href="/#profile"><span data-en>Profile</span><span data-tr>Profil</span></a></li>
+    <li><a href="/#software"><span data-en>Software</span><span data-tr>Yazılım</span></a></li>
+    <li><a href="/free.html"><span data-en>Open source</span><span data-tr>Açık kaynak</span></a></li>
   </ul>
   <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="tr" aria-pressed="false">TR</button></div>
   <a class="gh" href="https://github.com/bayramkotan" target="_blank" rel="noopener" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.57 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg></a>
@@ -31,95 +32,67 @@
 <main id="main">
 <div class="hero"><div class="wrap">
   <div>
-    <h1><span data-en>Apps for reading, learning <em>and thinking.</em></span><span data-tr>Okumak, öğrenmek <em>ve düşünmek için uygulamalar.</em></span></h1>
-    <p class="sub"><span data-en>Hadith, dictionaries, board games and Arabic, Persian and Ottoman words on your phone. Free desktop tools for learning and development.</span><span data-tr>Hadis, sözlükler, masa oyunları ve Arapça, Farsça, Osmanlıca kelimeler telefonunda. Öğrenme ve geliştirme için ücretsiz masaüstü araçları.</span></p>
-    <p class="now"><span data-en>By day, </span><span data-tr>Gündüz: </span><b id="typed"></b><span class="cur"></span></p>
-    <div class="cta"><a class="btn" href="#apps"><span data-en>See the apps</span><span data-tr>Uygulamalara bak</span></a><a class="btn alt" href="/free.html"><span data-en>Free apps</span><span data-tr>Ücretsiz uygulamalar</span></a></div>
+    <h1><span data-en>I design scalable enterprise systems on Azure and AWS.</span><span data-tr>Azure ve AWS üzerinde ölçeklenebilir kurumsal sistemler tasarlıyorum.</span></h1>
+    <p class="lead"><span data-en>Data and Cloud Architect in Ankara, with a PhD in Data Science. More than ten years across cloud infrastructure, data pipelines, business intelligence and network security.</span><span data-tr>Ankara'da Veri ve Bulut Mimarı; Veri Bilimi doktorası sahibi. Bulut altyapısı, veri boru hatları, iş zekâsı ve ağ güvenliğinde on yılı aşkın deneyim.</span></p>
+    <p class="now"><b id="typed"></b><span class="cur"></span></p>
+    <div class="cta"><a class="btn" href="https://www.linkedin.com/in/bayramkotan/" target="_blank" rel="noopener">LinkedIn</a><a class="btn alt" href="https://github.com/bayramkotan" target="_blank" rel="noopener">GitHub</a></div>
   </div>
-  <div class="fan" aria-hidden="true"><img src="/assets/shots/isnady-results.webp" alt="" loading="lazy" data-shot data-app=""><img src="/assets/shots/isnady-chain.webp" alt="" loading="lazy" data-shot data-app=""><img src="/assets/shots/lugaty-entry.webp" alt="" loading="lazy" data-shot data-app=""></div>
+  <dl class="facts">
+    <div><dt><span data-en>Role</span><span data-tr>Rol</span></dt><dd><span data-en>Data and Cloud Architect</span><span data-tr>Veri ve Bulut Mimarı</span></dd></div>
+    <div><dt><span data-en>Based in</span><span data-tr>Konum</span></dt><dd><span data-en>Ankara, Turkey</span><span data-tr>Ankara, Türkiye</span></dd></div>
+    <div><dt><span data-en>Platforms</span><span data-tr>Platformlar</span></dt><dd>Azure, AWS</dd></div>
+    <div><dt><span data-en>Education</span><span data-tr>Eğitim</span></dt><dd><span data-en>PhD in Data Science</span><span data-tr>Veri Bilimi doktorası</span></dd></div>
+    <div><dt><span data-en>Profiles</span><span data-tr>Profiller</span></dt><dd><a href="https://github.com/bayramkotan" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/bayramkotan/" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://orcid.org/0000-0002-3166-979X" target="_blank" rel="noopener">ORCID</a></dd></div>
+  </dl>
 </div></div>
 
-<section id="apps"><div class="wrap">
-  <div class="sh"><h2><span data-en>Mobile apps</span><span data-tr>Mobil uygulamalar</span></h2><p><span data-en>Paid apps for Android and iOS. They are coming soon, and each one has its own site.</span><span data-tr>Android ve iOS için ücretli uygulamalar. Yakında geliyor; her birinin kendi sitesi var.</span></p></div>
-  <article class="pcard" style="--c:#0b3d35" id="isnady">
-  <div class="pbody">
-    <div class="pname"><img src="/assets/shots/isnady-icon.png" alt="" width="46" height="46" data-shot><div><h3>isnady</h3><a href="https://isnady.net" target="_blank" rel="noopener">isnady.net</a></div></div>
-    <p class="hl"><span data-en>The chain behind every hadith.</span><span data-tr>Her hadisin arkasındaki zincir.</span></p>
-    <p class="d"><span data-en>Search hadith and follow each one link by link: who narrated it, from whom, and what the critics said about each narrator. The books stay exactly as written.</span><span data-tr>Hadis ara ve her birini halka halka takip et: kim kimden rivayet etmiş, her ravî hakkında münekkitler ne demiş. Kitaplar olduğu gibi kalır.</span></p>
-    <ul class="pts"><li><b><span data-en>Chains, link by link.</span><span data-tr>Halka halka senet.</span></b> <span data-en>See every narrator in order.</span><span data-tr>Her ravî sırasıyla görünür.</span></li><li><b><span data-en>Narrators, in the critics' words.</span><span data-tr>Râviyi münekkitlerden dinle.</span></b> <span data-en>Reliability comes with its sources.</span><span data-tr>Güvenilirlik kaynaklarıyla birlikte gelir.</span></li><li><b><span data-en>36 books, two ways to read.</span><span data-tr>36 kitap, iki okuma yolu.</span></b> <span data-en>Search ignores vowel marks.</span><span data-tr>Arama harekeleri dikkate almaz.</span></li><li><b><span data-en>Offline, no ads, no tracking.</span><span data-tr>Çevrimdışı, reklamsız, takipsiz.</span></b> <span data-en>Texts are never altered.</span><span data-tr>Metinler asla değiştirilmez.</span></li></ul>
-    <div class="ed"><span class="tag paid"><i></i><span data-en>Mobile · paid · coming soon</span><span data-tr>Mobil · ücretli · yakında</span></span><span class="tag free"><i></i><span data-en>Desktop · free · open source</span><span data-tr>Masaüstü · ücretsiz · açık kaynak</span></span></div>
-    <a class="btn" href="https://isnady.net" target="_blank" rel="noopener"><span data-en>Visit isnady.net</span><span data-tr>isnady.net'e git</span></a>
+<section class="sec" id="profile"><div class="wrap">
+  <h2><span data-en>Expertise</span><span data-tr>Uzmanlık</span></h2>
+  <div class="rows">
+    <div class="rw"><h3><span data-en>Cloud architecture</span><span data-tr>Bulut mimarisi</span></h3><p><span data-en>Scalable enterprise systems on Azure and AWS, with more than ten years in cloud infrastructure.</span><span data-tr>Azure ve AWS üzerinde ölçeklenebilir kurumsal sistemler; bulut altyapısında on yılı aşkın deneyim.</span></p></div>
+    <div class="rw"><h3><span data-en>Data pipelines and BI</span><span data-tr>Veri boru hatları ve iş zekâsı</span></h3><p><span data-en>Moving data reliably from source to report, with business intelligence on top.</span><span data-tr>Veriyi kaynaktan rapora güvenilir biçimde taşımak ve üzerine iş zekâsı kurmak.</span></p></div>
+    <div class="rw"><h3><span data-en>Network security</span><span data-tr>Ağ güvenliği</span></h3><p><span data-en>Secure network design, backed by the Cisco CCNA and ISC² CC certifications and by thesis research on intrusion detection.</span><span data-tr>Cisco CCNA ve ISC² CC sertifikalarının yanı sıra saldırı tespiti üzerine tez araştırmasıyla desteklenen güvenli ağ tasarımı.</span></p></div>
+    <div class="rw"><h3><span data-en>Applied machine learning</span><span data-tr>Uygulamalı makine öğrenmesi</span></h3><p><span data-en>NLP, LSTM and transformer models, from doctoral research on predicting financial crises.</span><span data-tr>Finansal krizleri tahmin eden doktora araştırmasından gelen NLP, LSTM ve transformer modelleri.</span></p></div>
   </div>
-  <div class="stage " data-app="isnady"><img src="/assets/shots/isnady-results.webp" alt="isnady search results" loading="lazy" data-shot data-app="isnady"><img src="/assets/shots/isnady-chain.webp" alt="isnady narrator chain" loading="lazy" data-shot data-app="isnady"><img src="/assets/shots/isnady-narrator.webp" alt="isnady narrator page" loading="lazy" data-shot data-app="isnady"></div>
-  <div class="dsk"><div class="dt"><h4><span data-en>Desktop edition · free and open source</span><span data-tr>Masaüstü sürümü · ücretsiz ve açık kaynak</span></h4><div class="cmd"><code>pip install isnady</code><button type="button"><span data-en>Copy</span><span data-tr>Kopyala</span></button></div></div><div class="dimg"><img src="/assets/shots/isnady-desktop.webp" alt="isnady on the desktop" loading="lazy" data-shot data-app="isnady desktop"></div></div>
-</article><article class="pcard" style="--c:#1d3f8f" id="dictz">
-  <div class="pbody">
-    <div class="pname"><img src="/assets/shots/dictz-icon.png" alt="" width="46" height="46" data-shot><div><h3>dictz</h3><a href="https://dictz.net" target="_blank" rel="noopener">dictz.net</a></div></div>
-    <p class="hl"><span data-en>All your dictionaries, in your pocket.</span><span data-tr>Tüm sözlüklerin cebinde.</span></p>
-    <p class="d"><span data-en>dictz opens the dictionary files you already own and searches them offline. The same core runs on your phone and on your desktop.</span><span data-tr>dictz sahip olduğun sözlük dosyalarını açar ve çevrimdışı arar. Aynı çekirdek telefonda da masaüstünde de çalışır.</span></p>
-    <ul class="pts"><li><b><span data-en>Five tabs.</span><span data-tr>Beş sekme.</span></b> <span data-en>Search, favourites, history, dictionaries and settings.</span><span data-tr>Arama, favoriler, geçmiş, sözlükler ve ayarlar.</span></li><li><b><span data-en>27 themes.</span><span data-tr>27 tema.</span></b> <span data-en>Light, dark and everything between.</span><span data-tr>Açık, koyu ve aradaki her şey.</span></li><li><b><span data-en>Offline.</span><span data-tr>Çevrimdışı.</span></b> <span data-en>Your dictionaries stay on your device.</span><span data-tr>Sözlüklerin cihazında kalır.</span></li></ul>
-    <div class="ed"><span class="tag paid"><i></i><span data-en>Mobile · paid · coming soon</span><span data-tr>Mobil · ücretli · yakında</span></span><span class="tag free"><i></i><span data-en>Desktop · free · open source</span><span data-tr>Masaüstü · ücretsiz · açık kaynak</span></span></div>
-    <a class="btn" href="https://dictz.net" target="_blank" rel="noopener"><span data-en>Visit dictz.net</span><span data-tr>dictz.net'e git</span></a>
-  </div>
-  <div class="stage " data-app="dictz"><img src="/assets/shots/dictz-m-1.webp" alt="dictz on the phone" loading="lazy" data-shot data-app="dictz"><img src="/assets/shots/dictz-m-2.webp" alt="dictz on the phone" loading="lazy" data-shot data-app="dictz"><img src="/assets/shots/dictz-m-3.webp" alt="dictz on the phone" loading="lazy" data-shot data-app="dictz"></div>
-  <div class="dsk"><div class="dt"><h4><span data-en>Desktop edition · free and open source</span><span data-tr>Masaüstü sürümü · ücretsiz ve açık kaynak</span></h4><div class="cmd"><code>pip install dictz</code><button type="button"><span data-en>Copy</span><span data-tr>Kopyala</span></button></div></div><div class="dimg"><img src="/assets/shots/dictz-desktop.webp" alt="dictz on the desktop" loading="lazy" data-shot data-app="dictz desktop"></div></div>
-</article><article class="pcard" style="--c:#173634" id="boardcraft">
-  <div class="pbody">
-    <div class="pname"><img src="/assets/shots/boardcraft-icon.png" alt="" width="46" height="46" data-shot><div><h3>BoardCraft</h3><a href="https://boardcraft.me" target="_blank" rel="noopener">boardcraft.me</a></div></div>
-    <p class="hl"><span data-en>18 board games. 27 opponents.</span><span data-tr>18 masa oyunu. 27 rakip.</span></p>
-    <p class="d"><span data-en>Play chess, shogi, Go and fifteen more against opponents rated from 250 to 3000 Elo, with engine analysis on every move. Everything runs on your device.</span><span data-tr>Satranç, shogi, Go ve on beş oyunu daha 250 ile 3000 Elo arasındaki rakiplere karşı oyna; her hamlede motor analizi yanında. Her şey cihazında çalışır.</span></p>
-    <ul class="pts"><li><b><span data-en>13 open-source engines.</span><span data-tr>13 açık kaynak motor.</span></b> <span data-en>Analysis on every move.</span><span data-tr>Her hamlede analiz.</span></li><li><b><span data-en>Works offline.</span><span data-tr>Çevrimdışı çalışır.</span></b> <span data-en>No ads, no tracking.</span><span data-tr>Reklam yok, takip yok.</span></li><li><b><span data-en>10 languages.</span><span data-tr>10 dil.</span></b> <span data-en>Puzzles, lessons and openings included.</span><span data-tr>Bulmacalar, dersler ve açılışlar dahil.</span></li></ul>
-    <div class="ed"><span class="tag paid"><i></i><span data-en>Mobile · paid · coming soon</span><span data-tr>Mobil · ücretli · yakında</span></span></div>
-    <a class="btn" href="https://boardcraft.me" target="_blank" rel="noopener"><span data-en>Visit boardcraft.me</span><span data-tr>boardcraft.me'ye git</span></a>
-  </div>
-  <div class="stage " data-app="BoardCraft"><img src="/assets/shots/boardcraft-m-1.webp" alt="BoardCraft on the phone" loading="lazy" data-shot data-app="BoardCraft"><img src="/assets/shots/boardcraft-m-2.webp" alt="BoardCraft on the phone" loading="lazy" data-shot data-app="BoardCraft"><img src="/assets/shots/boardcraft-m-3.webp" alt="BoardCraft on the phone" loading="lazy" data-shot data-app="BoardCraft"></div>
-  
-</article><article class="pcard" style="--c:#5b1a3a" id="lugaty">
-  <div class="pbody">
-    <div class="pname"><img src="/assets/shots/lugaty-icon.png" alt="" width="46" height="46" data-shot><div><h3>lugaty</h3><a href="https://lugaty.app" target="_blank" rel="noopener">lugaty.app</a></div></div>
-    <p class="hl"><span data-en>Arabic, Persian and Ottoman in one search.</span><span data-tr>Arapça, Farsça ve Osmanlıca tek aramada.</span></p>
-    <p class="d"><span data-en>Look up a word and see it in all three languages with its shared root, how it travelled between them, and where the meanings part ways.</span><span data-tr>Bir kelimeyi ara; üç dildeki karşılığını, ortak kökünü, diller arasındaki yolculuğunu ve anlamların ayrıldığı yerleri gör.</span></p>
-    <ul class="pts"><li><b><span data-en>Spelling with audio.</span><span data-tr>Sesli imla.</span></b> <span data-en>Learn how a word is written and said.</span><span data-tr>Kelimenin yazılışını ve okunuşunu öğren.</span></li><li><b><span data-en>Flashcards and five word games.</span><span data-tr>Kartlar ve beş kelime oyunu.</span></b> <span data-en>Spaced repetition built in.</span><span data-tr>Aralıklı tekrar dahil.</span></li><li><b><span data-en>Offline dictionaries.</span><span data-tr>Çevrimdışı sözlükler.</span></b> <span data-en>Built from open sources.</span><span data-tr>Açık kaynaklardan derlendi.</span></li></ul>
-    <div class="ed"><span class="tag paid"><i></i><span data-en>Mobile · paid · Android beta</span><span data-tr>Mobil · ücretli · Android beta</span></span></div>
-    <a class="btn" href="https://lugaty.app" target="_blank" rel="noopener"><span data-en>Visit lugaty.app</span><span data-tr>lugaty.app'e git</span></a>
-  </div>
-  <div class="stage " data-app="lugaty"><img src="/assets/shots/lugaty-search.webp" alt="lugaty search" loading="lazy" data-shot data-app="lugaty"><img src="/assets/shots/lugaty-entry.webp" alt="lugaty word entry" loading="lazy" data-shot data-app="lugaty"><img src="/assets/shots/lugaty-roots.webp" alt="lugaty roots" loading="lazy" data-shot data-app="lugaty"></div>
-  
-</article>
 </div></section>
 
-<section id="free"><div class="wrap">
-  <div class="sh"><h2><span data-en>Free apps</span><span data-tr>Ücretsiz uygulamalar</span></h2><p><span data-en>Free and open source, for Windows, Linux and macOS. Install with one command.</span><span data-tr>Windows, Linux ve macOS için ücretsiz ve açık kaynak. Tek komutla kur.</span></p></div>
-  <div class="mini"><a href="/free.html#qubitz"><b>qubitz</b><span><span data-en>How a quantum computer works, shown step by step.</span><span data-tr>Kuantum bilgisayarın nasıl çalıştığı, adım adım.</span></span></a><a href="/free.html#neurz"><b>neurz</b><span><span data-en>RNN, LSTM, GRU and CNN, one step at a time.</span><span data-tr>RNN, LSTM, GRU ve CNN, adım adım.</span></span></a><a href="/free.html#mindz"><b>mindz</b><span><span data-en>AI, machine learning, transformers and NLP, visually.</span><span data-tr>Yapay zekâ, makine öğrenmesi, transformer ve NLP, görsel olarak.</span></span></a><a href="/free.html#venvstudio"><b>VenvStudio</b><span><span data-en>One window for every Python environment.</span><span data-tr>Tüm Python ortamları için tek pencere.</span></span></a><a href="/free.html#subatomic"><b>SubAtomic</b><span><span data-en>Particle physics lessons in Turkish.</span><span data-tr>Türkçe parçacık fiziği dersleri.</span></span></a><a href="/free.html#kontainy"><b>kontainy</b><span><span data-en>Docker and Podman, every setting in one place.</span><span data-tr>Docker ve Podman, her ayar tek yerde.</span></span></a></div>
-  <a class="btn alt more" href="/free.html"><span data-en>See all free apps</span><span data-tr>Tüm ücretsiz uygulamalar</span></a>
+<section class="sec"><div class="wrap">
+  <h2><span data-en>Education and credentials</span><span data-tr>Eğitim ve sertifikalar</span></h2>
+  <div class="rows">
+    <div class="rw"><h3><span data-en>PhD, Data Science</span><span data-tr>Doktora, Veri Bilimi</span></h3><p><span data-en>Financial crisis prediction with NLP, LSTM and transformer models.</span><span data-tr>NLP, LSTM ve transformer modelleriyle finansal kriz tahmini.</span></p></div>
+    <div class="rw"><h3><span data-en>Master's thesis</span><span data-tr>Yüksek lisans tezi</span></h3><p><span data-en>Network intrusion detection with machine learning.</span><span data-tr>Makine öğrenmesiyle ağ saldırısı tespiti.</span></p></div>
+    <div class="rw"><h3><span data-en>Certifications</span><span data-tr>Sertifikalar</span></h3><p><span class="chips"><span>PMP® · PMI</span><span>Microsoft Azure</span><span>CCNA · Cisco</span><span>CC · ISC²</span></span></p></div>
+    <div class="rw"><h3><span data-en>Research profile</span><span data-tr>Araştırma profili</span></h3><p><a class="ul" href="https://orcid.org/0000-0002-3166-979X" target="_blank" rel="noopener">orcid.org/0000-0002-3166-979X</a></p></div>
+  </div>
 </div></section>
 
-<section id="profile"><div class="wrap">
-  <div class="sh"><h2><span data-en>Profile</span><span data-tr>Profil</span></h2><p><span data-en>Data and cloud architect in Ankara, Turkey.</span><span data-tr>Ankara'da veri ve bulut mimarı.</span></p></div>
-  <div class="prof">
-    <div>
-      <p><span data-en>I design scalable enterprise systems on <strong>Azure and AWS</strong>, with more than ten years in cloud infrastructure, data pipelines, business intelligence and network security.</span><span data-tr><strong>Azure ve AWS</strong> üzerinde ölçeklenebilir kurumsal sistemler tasarlıyorum; bulut altyapısı, veri boru hatları, iş zekâsı ve ağ güvenliğinde on yılı aşkın deneyimim var.</span></p>
-      <p><span data-en>I hold a <strong>PhD in Data Science</strong>. My doctoral research was on financial crisis prediction with NLP, LSTM and transformer models, and my master's thesis was on network intrusion detection with machine learning.</span><span data-tr><strong>Veri Bilimi doktorası</strong> sahibiyim. Doktora araştırmam NLP, LSTM ve transformer modelleriyle finansal kriz tahmini, yüksek lisans tezim makine öğrenmesiyle ağ saldırısı tespiti üzerineydi.</span></p>
-      <p><span data-en>Outside work I build the apps on this site, and I rebuild classic physics simulations from old Istanbul University Visual Basic projects as modern web apps.</span><span data-tr>İş dışında bu sitedeki uygulamaları geliştiriyor, İstanbul Üniversitesi'ndeki eski Visual Basic fizik simülasyonlarını modern web uygulamaları olarak yeniden yazıyorum.</span></p>
-      <div class="links"><a class="btn alt" href="https://github.com/bayramkotan" target="_blank" rel="noopener">GitHub</a><a class="btn alt" href="https://www.linkedin.com/in/bayramkotan/" target="_blank" rel="noopener">LinkedIn</a><a class="btn alt" href="https://orcid.org/0000-0002-3166-979X" target="_blank" rel="noopener">ORCID</a></div>
-    </div>
-    <div class="certs">
-      <div class="cert"><b>PMP®</b><span>PMI</span></div>
-      <div class="cert"><b>Microsoft Azure</b><span>Microsoft</span></div>
-      <div class="cert"><b>CCNA</b><span>Cisco</span></div>
-      <div class="cert"><b>CC</b><span>ISC²</span></div>
-    </div>
+<section class="sec"><div class="wrap">
+  <h2><span data-en>Tools</span><span data-tr>Araçlar</span></h2>
+  <div class="ic"><div><img src="https://skillicons.dev/icons?i=azure" alt="" width="38" height="38" loading="lazy"><span>Azure</span></div><div><img src="https://skillicons.dev/icons?i=aws" alt="" width="38" height="38" loading="lazy"><span>AWS</span></div><div><img src="https://skillicons.dev/icons?i=terraform" alt="" width="38" height="38" loading="lazy"><span>Terraform</span></div><div><img src="https://skillicons.dev/icons?i=docker" alt="" width="38" height="38" loading="lazy"><span>Docker</span></div><div><img src="https://skillicons.dev/icons?i=kubernetes" alt="" width="38" height="38" loading="lazy"><span>Kubernetes</span></div><div><img src="https://skillicons.dev/icons?i=linux" alt="" width="38" height="38" loading="lazy"><span>Linux</span></div><div><img src="https://skillicons.dev/icons?i=python" alt="" width="38" height="38" loading="lazy"><span>Python</span></div><div><img src="https://skillicons.dev/icons?i=postgres" alt="" width="38" height="38" loading="lazy"><span>PostgreSQL</span></div><div><img src="https://skillicons.dev/icons?i=tensorflow" alt="" width="38" height="38" loading="lazy"><span>TensorFlow</span></div><div><img src="https://skillicons.dev/icons?i=pytorch" alt="" width="38" height="38" loading="lazy"><span>PyTorch</span></div><div><img src="https://skillicons.dev/icons?i=ts" alt="" width="38" height="38" loading="lazy"><span>TypeScript</span></div><div><img src="https://skillicons.dev/icons?i=react" alt="" width="38" height="38" loading="lazy"><span>React</span></div><div><img src="https://skillicons.dev/icons?i=rust" alt="" width="38" height="38" loading="lazy"><span>Rust</span></div><div><img src="https://skillicons.dev/icons?i=cpp" alt="" width="38" height="38" loading="lazy"><span>C++</span></div><div><img src="https://skillicons.dev/icons?i=cs" alt="" width="38" height="38" loading="lazy"><span>C#</span></div><div><img src="https://skillicons.dev/icons?i=flutter" alt="" width="38" height="38" loading="lazy"><span>Flutter</span></div><div><img src="https://skillicons.dev/icons?i=git" alt="" width="38" height="38" loading="lazy"><span>Git</span></div></div>
+</div></section>
+
+<section class="sec" id="software"><div class="wrap">
+  <h2><span data-en>Software</span><span data-tr>Yazılım</span></h2>
+  <div>
+    <p class="intro"><span data-en>Outside work I build software: mobile apps under Kotan Tech, and open-source tools. I also rebuild physics simulations from old Istanbul University Visual Basic projects as modern web apps.</span><span data-tr>İş dışında yazılım geliştiriyorum: Kotan Tech çatısı altında mobil uygulamalar ve açık kaynak araçlar. İstanbul Üniversitesi'ndeki eski Visual Basic fizik simülasyonlarını da modern web uygulamaları olarak yeniden yazıyorum.</span></p>
+    <h3 class="grp"><span data-en>Studio</span><span data-tr>Stüdyo</span></h3>
+    <div class="sw"><a href="https://kotan.tech" target="_blank" rel="noopener"><b>Kotan Tech</b><span><span data-en>A small studio for mobile apps: isnady, dictz, BoardCraft and lugaty.</span><span data-tr>Mobil uygulamalar için küçük bir stüdyo: isnady, dictz, BoardCraft ve lugaty.</span></span><em>kotan.tech</em></a></div>
+    <h3 class="grp"><span data-en>Mobile apps</span><span data-tr>Mobil uygulamalar</span></h3>
+    <div class="sw"><a href="https://isnady.net" target="_blank" rel="noopener"><b>isnady</b><span><span data-en>Hadith search with narrator chains and reliability. Free desktop edition.</span><span data-tr>Ravî zincirleri ve güvenilirlikle hadis arama. Ücretsiz masaüstü sürümü var.</span></span><em>isnady.net</em></a><a href="https://dictz.net" target="_blank" rel="noopener"><b>dictz</b><span><span data-en>An offline dictionary reader. Free desktop edition.</span><span data-tr>Çevrimdışı sözlük okuyucu. Ücretsiz masaüstü sürümü var.</span></span><em>dictz.net</em></a><a href="https://boardcraft.me" target="_blank" rel="noopener"><b>BoardCraft</b><span><span data-en>18 board games with engine analysis.</span><span data-tr>Motor analizli 18 masa oyunu.</span></span><em>boardcraft.me</em></a><a href="https://lugaty.app" target="_blank" rel="noopener"><b>lugaty</b><span><span data-en>An Arabic, Persian and Ottoman dictionary.</span><span data-tr>Arapça, Farsça ve Osmanlıca sözlük.</span></span><em>lugaty.app</em></a></div>
+    <h3 class="grp"><span data-en>Open source</span><span data-tr>Açık kaynak</span></h3>
+    <div class="sw"><a href="/free.html#qubitz"><b>qubitz</b><span><span data-en>How a quantum computer works, step by step.</span><span data-tr>Kuantum bilgisayar nasıl çalışır, adım adım.</span></span><em>pip install qubitz</em></a><a href="/free.html#neurz"><b>neurz</b><span><span data-en>RNN, LSTM, GRU and CNN, one step at a time.</span><span data-tr>RNN, LSTM, GRU ve CNN, adım adım.</span></span><em>pip install neurz</em></a><a href="/free.html#mindz"><b>mindz</b><span><span data-en>AI, machine learning and NLP, visually.</span><span data-tr>Yapay zekâ, makine öğrenmesi ve NLP, görsel olarak.</span></span><em>pip install mindz</em></a><a href="/free.html#venvstudio"><b>VenvStudio</b><span><span data-en>One window for every Python environment.</span><span data-tr>Tüm Python ortamları için tek pencere.</span></span><em>pip install venvstudio</em></a><a href="/free.html#subatomic"><b>SubAtomic</b><span><span data-en>Particle physics lessons, in Turkish.</span><span data-tr>Türkçe parçacık fiziği dersleri.</span></span><em>GitHub</em></a><a href="/free.html#kontainy"><b>kontainy</b><span><span data-en>Docker and Podman settings in one panel.</span><span data-tr>Docker ve Podman ayarları tek panelde.</span></span><em>pip install kontainy</em></a></div>
+    <p class="more"><a class="ul" href="/free.html"><span data-en>All open-source projects, with screenshots</span><span data-tr>Tüm açık kaynak projeler, ekran görüntüleriyle</span></a></p>
   </div>
-  <div class="skills"><h4><span data-en>Tools I work with</span><span data-tr>Çalıştığım araçlar</span></h4>
-  <div class="ic"><div><img src="https://skillicons.dev/icons?i=python" alt="" width="38" height="38" loading="lazy"><span>Python</span></div><div><img src="https://skillicons.dev/icons?i=react" alt="" width="38" height="38" loading="lazy"><span>React</span></div><div><img src="https://skillicons.dev/icons?i=js" alt="" width="38" height="38" loading="lazy"><span>JavaScript</span></div><div><img src="https://skillicons.dev/icons?i=ts" alt="" width="38" height="38" loading="lazy"><span>TypeScript</span></div><div><img src="https://skillicons.dev/icons?i=rust" alt="" width="38" height="38" loading="lazy"><span>Rust</span></div><div><img src="https://skillicons.dev/icons?i=flutter" alt="" width="38" height="38" loading="lazy"><span>Flutter</span></div><div><img src="https://skillicons.dev/icons?i=cpp" alt="" width="38" height="38" loading="lazy"><span>C++</span></div><div><img src="https://skillicons.dev/icons?i=cs" alt="" width="38" height="38" loading="lazy"><span>C#</span></div><div><img src="https://skillicons.dev/icons?i=azure" alt="" width="38" height="38" loading="lazy"><span>Azure</span></div><div><img src="https://skillicons.dev/icons?i=aws" alt="" width="38" height="38" loading="lazy"><span>AWS</span></div><div><img src="https://skillicons.dev/icons?i=docker" alt="" width="38" height="38" loading="lazy"><span>Docker</span></div><div><img src="https://skillicons.dev/icons?i=kubernetes" alt="" width="38" height="38" loading="lazy"><span>Kubernetes</span></div><div><img src="https://skillicons.dev/icons?i=terraform" alt="" width="38" height="38" loading="lazy"><span>Terraform</span></div><div><img src="https://skillicons.dev/icons?i=linux" alt="" width="38" height="38" loading="lazy"><span>Linux</span></div><div><img src="https://skillicons.dev/icons?i=tensorflow" alt="" width="38" height="38" loading="lazy"><span>TensorFlow</span></div><div><img src="https://skillicons.dev/icons?i=pytorch" alt="" width="38" height="38" loading="lazy"><span>PyTorch</span></div><div><img src="https://skillicons.dev/icons?i=git" alt="" width="38" height="38" loading="lazy"><span>Git</span></div><div><img src="https://skillicons.dev/icons?i=postgres" alt="" width="38" height="38" loading="lazy"><span>PostgreSQL</span></div></div></div>
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div><b style="color:var(--ink);font-weight:600">Bayram Kotan</b><p style="margin-top:.5rem;max-width:20rem;font-weight:300"><span data-en>Software for reading, learning and thinking.</span><span data-tr>Okumak, öğrenmek ve düşünmek için yazılım.</span></p></div>
-  <div><h5><span data-en>Mobile apps</span><span data-tr>Mobil uygulamalar</span></h5><a href="https://isnady.net" target="_blank" rel="noopener">isnady</a><a href="https://dictz.net" target="_blank" rel="noopener">dictz</a><a href="https://boardcraft.me" target="_blank" rel="noopener">BoardCraft</a><a href="https://lugaty.app" target="_blank" rel="noopener">lugaty</a></div>
-  <div><h5><span data-en>Free apps</span><span data-tr>Ücretsiz uygulamalar</span></h5><a href="/free.html"><span data-en>All free apps</span><span data-tr>Tüm ücretsiz uygulamalar</span></a><a href="https://github.com/bayramkotan/VenvStudio" target="_blank" rel="noopener">VenvStudio</a><a href="https://github.com/bayramkotan/qubitz" target="_blank" rel="noopener">qubitz</a><a href="https://github.com/bayramkotan/neurz" target="_blank" rel="noopener">neurz</a></div>
-  <div><h5><span data-en>Elsewhere</span><span data-tr>Diğer</span></h5><a href="https://github.com/bayramkotan" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/bayramkotan/" target="_blank" rel="noopener">LinkedIn</a><a href="https://orcid.org/0000-0002-3166-979X" target="_blank" rel="noopener">ORCID</a></div>
-  <div class="cp">© 2026 Bayram Kotan · bayramkotan.com</div>
+  <span>© 2026 Bayram Kotan</span>
+  <nav aria-label="Links">
+    <a href="https://github.com/bayramkotan" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/bayramkotan/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://orcid.org/0000-0002-3166-979X" target="_blank" rel="noopener">ORCID</a>
+    <a href="https://kotan.tech" target="_blank" rel="noopener">Kotan Tech</a>
+  </nav>
 </div></footer>
 <script src="/assets/site.js"></script>
 </body></html>

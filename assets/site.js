@@ -2,8 +2,8 @@
   var body=document.body,saved=null;
   try{saved=localStorage.getItem('lang')}catch(e){}
   var lang=saved||((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en');
-  var phrases={en:['a Data and Cloud Architect','an app developer','an open-source developer','a machine learning researcher'],
-               tr:['Veri ve Bulut Mimarı','uygulama geliştirici','açık kaynak geliştirici','makine öğrenmesi araştırmacısı']};
+  var phrases={en:['Data and Cloud Architect','Machine learning researcher','Open-source developer','App developer'],
+               tr:['Veri ve Bulut Mimarı','Makine öğrenmesi araştırmacısı','Açık kaynak geliştirici','Uygulama geliştirici']};
   var ti=0,ci=0,del=false,tm=null,typed=document.getElementById('typed');
   function tick(){
     if(!typed)return;var w=phrases[lang][ti];
@@ -35,7 +35,7 @@
       if(img.complete&&img.naturalWidth===0)fail();
     });
   }
-  document.querySelectorAll('.stage,.dimg,.shots:not([data-manifest])').forEach(track);
+  document.querySelectorAll('.shots:not([data-manifest])').forEach(track);
   var mh=document.querySelectorAll('.shots[data-manifest]');
   if(mh.length){
     fetch('/assets/shots/manifest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(m){
