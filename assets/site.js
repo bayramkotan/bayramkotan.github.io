@@ -1,30 +1,25 @@
 (function(){
-  var body=document.body,saved=null;
-  try{saved=localStorage.getItem('lang')}catch(e){}
-  var lang=saved||((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en');
-  var phrases={en:['Data and Cloud Architect','Machine learning researcher','Open-source developer','App developer'],
-               tr:['Veri ve Bulut Mimarı','Makine öğrenmesi araştırmacısı','Açık kaynak geliştirici','Uygulama geliştirici']};
-  var ti=0,ci=0,del=false,tm=null,typed=document.getElementById('typed');
+  var root=document.documentElement,D=document.body.dataset;
+  /* typed hero line */
+  var typed=document.getElementById('typed'),phrases=[];
+  try{phrases=JSON.parse(typed.dataset.phrases)}catch(e){}
+  var ti=0,ci=0,del=false;
   function tick(){
-    if(!typed)return;var w=phrases[lang][ti];
-    if(!del){typed.textContent=w.slice(0,++ci);if(ci===w.length){del=true;tm=setTimeout(tick,1700)}else tm=setTimeout(tick,55)}
-    else{typed.textContent=w.slice(0,--ci);if(!ci){del=false;ti=(ti+1)%phrases[lang].length;tm=setTimeout(tick,260)}else tm=setTimeout(tick,26)}
+    if(!typed||!phrases.length)return;var w=phrases[ti];
+    if(!del){typed.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(tick,1700)}else setTimeout(tick,55)}
+    else{typed.textContent=w.slice(0,--ci);if(!ci){del=false;ti=(ti+1)%phrases.length;setTimeout(tick,260)}else setTimeout(tick,26)}
   }
-  function setLang(l){
-    lang=l;body.className=l;document.documentElement.lang=l;
-    try{localStorage.setItem('lang',l)}catch(e){}
-    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
-    if(typed){clearTimeout(tm);typed.textContent='';ti=0;ci=0;del=false;tm=setTimeout(tick,300)}
+  if(typed){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){typed.textContent=phrases[0]||''}else setTimeout(tick,400);
   }
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
-  setLang(lang);
 
   /* screenshots: remove the ones that fail, show a frame if none are left */
   function ghost(host){
     if(host.querySelector('.ghost'))return;
     var g=document.createElement('div');g.className='ghost';
-    g.innerHTML='<i></i><b>'+(host.dataset.app||'')+'<small>'+(lang==='tr'?'Ekran görüntüsü yakında':'Screenshots coming soon')+'</small></b>';
-    host.appendChild(g);
+    var b=document.createElement('b');b.textContent=host.dataset.app||'';
+    var s=document.createElement('small');s.textContent=D.soon||'';b.appendChild(s);
+    g.appendChild(b);host.appendChild(g);
   }
   function track(host){
     var imgs=host.querySelectorAll('img[data-shot]'),left=imgs.length;
@@ -40,35 +35,39 @@
   if(mh.length){
     fetch('/assets/shots/manifest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(m){
       mh.forEach(function(h){
-        var list=(m&&m[h.dataset.manifest])||[];
-        list=list.slice(0,3);
+        var list=((m&&m[h.dataset.manifest])||[]).slice(0,3);
         h.style.setProperty('--n',list.length||1);
         list.forEach(function(f){
-          var i=document.createElement('img');i.src='/assets/shots/'+f;i.alt=h.dataset.app+' screenshot';i.loading='lazy';i.setAttribute('data-shot','');h.appendChild(i);
+          var i=document.createElement('img');i.src='/assets/shots/'+f;i.alt=h.dataset.app;i.loading='lazy';i.setAttribute('data-shot','');h.appendChild(i);
         });
         track(h);
       });
     });
   }
 
-
   /* theme toggle */
-  var root=document.documentElement,tt=document.querySelector('.tt');
+  var tt=document.querySelector('.tt');
   function curTheme(){return root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}
-  function labelTheme(){if(tt)tt.setAttribute('aria-label',curTheme()==='dark'?(lang==='tr'?'Açık temaya geç':'Switch to light theme'):(lang==='tr'?'Koyu temaya geç':'Switch to dark theme'))}
+  function labelTheme(){if(tt)tt.setAttribute('aria-label',curTheme()==='dark'?tt.dataset.light:tt.dataset.dark)}
   if(tt){tt.addEventListener('click',function(){var n=curTheme()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}labelTheme()});labelTheme()}
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',labelTheme)});
 
-  /* expertise flow: run once when it scrolls into view */
-  var flow=document.querySelector('.flow');
-  if(flow){
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){flow.classList.add('in');io.disconnect()}})},{threshold:.35});
-      io.observe(flow);
-    }else flow.classList.add('in');
+  /* language menu: close on outside click and Escape */
+  var lm=document.querySelector('.lm');
+  if(lm){
+    document.addEventListener('click',function(e){if(lm.open&&!lm.contains(e.target))lm.open=false});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lm.open){lm.open=false;lm.querySelector('summary').focus()}});
   }
 
-  /* free page filter */
+  /* expertise layers: build from the bottom once when scrolled into view */
+  var L=document.querySelector('.layers');
+  if(L){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.classList.add('in');io.disconnect()}})},{threshold:.25});
+      io.observe(L);
+    }else L.classList.add('in');
+  }
+
+  /* open-source page filter */
   var fb=document.querySelectorAll('.filter button');
   fb.forEach(function(b){b.addEventListener('click',function(){
     fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
@@ -79,6 +78,6 @@
   document.querySelectorAll('.cmd button').forEach(function(b){b.addEventListener('click',function(){
     var t=b.parentElement.querySelector('code').textContent;
     if(navigator.clipboard)navigator.clipboard.writeText(t);
-    var o=b.textContent;b.textContent=lang==='tr'?'Kopyalandı':'Copied';setTimeout(function(){b.textContent=o},1400);
+    var o=b.textContent;b.textContent=b.dataset.copied;setTimeout(function(){b.textContent=o},1400);
   })});
 })();
