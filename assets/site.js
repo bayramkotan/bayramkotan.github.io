@@ -58,15 +58,6 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lm.open){lm.open=false;lm.querySelector('summary').focus()}});
   }
 
-  /* expertise layers: build from the bottom once when scrolled into view */
-  var L=document.querySelector('.layers');
-  if(L){
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.classList.add('in');io.disconnect()}})},{threshold:.25});
-      io.observe(L);
-    }else L.classList.add('in');
-  }
-
   /* open-source page filter */
   var fb=document.querySelectorAll('.filter button');
   fb.forEach(function(b){b.addEventListener('click',function(){
