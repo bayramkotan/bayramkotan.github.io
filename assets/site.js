@@ -51,6 +51,23 @@
     });
   }
 
+
+  /* theme toggle */
+  var root=document.documentElement,tt=document.querySelector('.tt');
+  function curTheme(){return root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}
+  function labelTheme(){if(tt)tt.setAttribute('aria-label',curTheme()==='dark'?(lang==='tr'?'Açık temaya geç':'Switch to light theme'):(lang==='tr'?'Koyu temaya geç':'Switch to dark theme'))}
+  if(tt){tt.addEventListener('click',function(){var n=curTheme()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}labelTheme()});labelTheme()}
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',labelTheme)});
+
+  /* expertise flow: run once when it scrolls into view */
+  var flow=document.querySelector('.flow');
+  if(flow){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){flow.classList.add('in');io.disconnect()}})},{threshold:.35});
+      io.observe(flow);
+    }else flow.classList.add('in');
+  }
+
   /* free page filter */
   var fb=document.querySelectorAll('.filter button');
   fb.forEach(function(b){b.addEventListener('click',function(){
