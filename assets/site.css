@@ -237,3 +237,43 @@ html[data-ns] .step h3{font-size:clamp(1.8rem,3.2vw,2.9rem)}
 @media(max-width:900px){header.top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(max-width:900px){.stage canvas{top:56px}}
 @media(max-width:620px){.stage canvas{top:84px}}
+
+/* ---------- v4: open-source page ---------- */
+.oh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2rem,5vw,5rem);align-items:center;min-height:calc(100svh - 61px);padding:2.5rem 0}
+.oh h1{font-size:clamp(2.4rem,4.7vw,4.6rem);font-weight:500;letter-spacing:-.05em;line-height:1.03}
+.oh p{margin-top:1.6rem;max-width:31rem;color:var(--ink2);font-weight:var(--light);font-size:clamp(1.02rem,1.4vw,1.2rem);line-height:1.7}
+.oh .filter{border:0;margin-top:2rem;gap:.5rem}
+.oh .filter button{padding:8px 16px;margin:0;border:1px solid var(--line2);border-radius:99px;color:var(--ink2)}
+.oh .filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);border-inline-start:1px solid var(--line2)}
+.sheet a{display:block;padding:.9rem .9rem .7rem;border-bottom:1px solid var(--line2);border-inline-end:1px solid var(--line2);text-decoration:none;font-size:.88rem;font-weight:500;letter-spacing:-.01em;transition:opacity .3s,background .15s,color .15s}
+.sheet a:hover{background:var(--panel);color:var(--accent)}
+.sheet a.off{opacity:.2}
+.sheet canvas{display:block;width:100%;aspect-ratio:16/10;margin-bottom:.5rem}
+.sheet span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:2.4rem clamp(2rem,5vw,5rem);padding:clamp(3.5rem,8vw,7rem) 0;border:0;border-top:1px solid var(--line)}
+.app h2{font-size:clamp(2.3rem,4.6vw,4.2rem);font-weight:500;letter-spacing:-.055em;line-height:1.02}
+.app .k{font-size:.95rem;margin-top:.7rem}
+.app p.d{font-size:1.12rem;line-height:1.7;margin-top:1.4rem}
+.app .cmd{margin-top:1.8rem;font-size:.9rem}
+.app>canvas{display:block;width:100%;aspect-ratio:16/10.4}
+.app .shots{grid-column:1/-1;background:none;border:0;border-radius:0;padding:0;min-height:0;gap:1.4rem;justify-content:flex-start;overflow:visible}
+.app .shots:empty{display:none}
+.app .shots img{max-height:440px;max-width:calc((100% - (var(--n,1) - 1)*1.4rem)/var(--n,1));border-radius:10px}
+html[data-ns] .oh h1{letter-spacing:0;line-height:1.28;font-size:clamp(2rem,3.8vw,3.5rem)}
+:is(html:lang(ta),html:lang(te),html:lang(ru),html:lang(de)) .oh h1{font-size:clamp(1.8rem,3.5vw,3.3rem)}
+.nf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:3rem;align-items:center;min-height:calc(100svh - 150px);padding:2.5rem 0}
+.nf h1{font-size:clamp(2.4rem,5vw,4.8rem);font-weight:500;letter-spacing:-.05em;line-height:1.04}
+.nf p{margin-top:1.4rem;color:var(--ink2);font-weight:var(--light);font-size:1.12rem}
+.nf canvas{display:block;width:100%;aspect-ratio:16/10.4}
+@media(max-width:900px){
+  .oh,.nf,.app{grid-template-columns:minmax(0,1fr)}
+  .oh{min-height:0;padding:3rem 0}
+  .app>canvas{order:-1}
+  .nf canvas{order:-1}.nf{min-height:0}
+}
+@media(max-width:620px){
+  .sheet a{padding:.5rem .5rem .45rem;font-size:.76rem}
+  .app .shots{flex-direction:column;align-items:stretch}
+  .app .shots img{max-width:100%;max-height:none}
+}

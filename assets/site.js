@@ -13,19 +13,12 @@
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){typed.textContent=phrases[0]||''}else setTimeout(tick,400);
   }
 
-  /* screenshots: remove the ones that fail, show a frame if none are left */
-  function ghost(host){
-    if(host.querySelector('.ghost'))return;
-    var g=document.createElement('div');g.className='ghost';
-    var b=document.createElement('b');b.textContent=host.dataset.app||'';
-    var s=document.createElement('small');s.textContent=D.soon||'';b.appendChild(s);
-    g.appendChild(b);host.appendChild(g);
-  }
+  /* screenshots: remove the ones that fail to load */
   function track(host){
     var imgs=host.querySelectorAll('img[data-shot]'),left=imgs.length;
-    if(!left){ghost(host);return}
+    if(!left)return;
     imgs.forEach(function(img){
-      function fail(){img.remove();left--;if(left<=0)ghost(host)}
+      function fail(){img.remove();left--;host.style.setProperty('--n',left||1)}
       img.addEventListener('error',fail);
       if(img.complete&&img.naturalWidth===0)fail();
     });
@@ -58,11 +51,15 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lm.open){lm.open=false;lm.querySelector('summary').focus()}});
   }
 
+  /* open-source page: a project hidden by the filter opens from the index */
+  document.querySelectorAll('.sheet a').forEach(function(a){a.addEventListener('click',function(){if(a.classList.contains('off'))document.querySelector('.filter button').click()})});
+
   /* open-source page filter */
   var fb=document.querySelectorAll('.filter button');
   fb.forEach(function(b){b.addEventListener('click',function(){
     fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     document.querySelectorAll('.app').forEach(function(a){a.hidden=!(b.dataset.f==='all'||a.dataset.cat===b.dataset.f)});
+    document.querySelectorAll('.sheet a').forEach(function(a){a.classList.toggle('off',!(b.dataset.f==='all'||a.dataset.cat===b.dataset.f))});
   })});
 
   /* copy */
