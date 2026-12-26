@@ -71,6 +71,26 @@
     arc(a,1-m);arc(b,m);
     x.forEach(function(q,i){var on=(i===a?1-m:0)+(i===b?m:0),r=[[q-w[i],.5],[q+w[i],.5],[q+w[i],.68],[q-w[i],.68]];Fi(r,C.bg,C.ink);if(on)Fi(r,C.accent,null,on)});
   };
+  /* torquez: one cylinder through the four strokes, the rev counter following it */
+  D.torquez=function(){
+    var a=T*2.4,r=.2,l=.58,cx=-.62,cy=.5,i;
+    var px=cx+Math.sin(a)*r,py=cy-Math.cos(a)*r,s=Math.cos(a)*r+Math.sqrt(l*l-Math.pow(Math.sin(a)*r,2)),pin=[cx,cy-s];
+    var ph=(a%(4*PI))/(4*PI),crown=pin[1]-.11,burn=ph>.5&&ph<.64;
+    Fi([[cx-.21,-.8],[cx+.21,-.8],[cx+.21,crown],[cx-.21,crown]],burn?C.accent:C.bg,null,burn?.9*(1-(ph-.5)/.14):1);
+    L([[cx-.22,-.8],[cx-.22,.1]],C.ink,1.4);L([[cx+.22,-.8],[cx+.22,.1]],C.ink,1.4);L([[cx-.3,-.8],[cx+.3,-.8]],C.ink,1.4);
+    var li=ph<.27?Math.sin(ph/.27*PI)*.06:0,le=ph>.73?Math.sin((ph-.73)/.27*PI)*.06:0;
+    L([[cx-.1,-.98],[cx-.1,-.8+li]],C.ink,1.4);L([[cx-.16,-.8+li],[cx-.04,-.8+li]],C.ink,2.2);
+    L([[cx+.1,-.98],[cx+.1,-.8+le]],C.ink,1.4);L([[cx+.04,-.8+le],[cx+.16,-.8+le]],C.ink,2.2);
+    Fi([[cx-.21,crown],[cx+.21,crown],[cx+.21,crown+.22],[cx-.21,crown+.22]],C.plate,C.ink);
+    L([[cx-.21,crown+.04],[cx+.21,crown+.04]],C.ink,.8,.6);L([[cx-.21,crown+.07],[cx+.21,crown+.07]],C.ink,.8,.6);
+    L([pin,[px,py]],C.ink,3);O(pin[0],pin[1],.035,C.bg,C.ink);
+    O(cx,cy,r+.07,null,C.ink,.35,1);O(px,py,.05,C.accent,C.ink);O(cx,cy,.04,C.bg,C.ink);
+    var tx=.78,ty=.12,R=.66,v=.5+.38*Math.sin(T*.55)+.04*Math.sin(a);
+    var arc=[];for(i=0;i<=40;i++){var q=PI*1.25-i/40*PI*1.5;arc.push([tx+Math.cos(q)*R,ty-Math.sin(q)*R])}L(arc,C.ink,1.2,.7);
+    var red=[];for(i=32;i<=40;i++){var q2=PI*1.25-i/40*PI*1.5;red.push([tx+Math.cos(q2)*R,ty-Math.sin(q2)*R])}L(red,C.warn,3);
+    for(i=0;i<=8;i++){var q3=PI*1.25-i/8*PI*1.5;L([[tx+Math.cos(q3)*(R-.04),ty-Math.sin(q3)*(R-.04)],[tx+Math.cos(q3)*(R-.13),ty-Math.sin(q3)*(R-.13)]],C.ink,1.2)}
+    var n=PI*1.25-v*PI*1.5;L([[tx,ty],[tx+Math.cos(n)*(R-.1),ty-Math.sin(n)*(R-.1)]],C.accent,2.4);O(tx,ty,.045,C.accent);
+  };
   /* SubAtomic: a collision inside a detector */
   D.subatomic=function(){
     var P=3.4,e=Math.floor(T/P),t=(T%P)/P,i,j;
