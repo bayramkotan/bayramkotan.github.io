@@ -62,6 +62,12 @@
     document.querySelectorAll('.sheet a').forEach(function(a){a.classList.toggle('off',!(b.dataset.f==='all'||a.dataset.cat===b.dataset.f))});
   })});
 
+  /* pip, npm or cargo */
+  document.querySelectorAll('.pk button').forEach(function(b){b.addEventListener('click',function(){
+    b.parentElement.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    b.closest('.in').querySelector('code').textContent=b.dataset.c;
+  })});
+
   /* copy */
   document.querySelectorAll('.cmd button').forEach(function(b){b.addEventListener('click',function(){
     var t=b.parentElement.querySelector('code').textContent;

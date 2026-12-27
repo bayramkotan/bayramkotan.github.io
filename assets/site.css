@@ -277,3 +277,25 @@ html[data-ns] .oh h1{letter-spacing:0;line-height:1.28;font-size:clamp(2rem,3.8v
   .app .shots{flex-direction:column;align-items:stretch}
   .app .shots img{max-width:100%;max-height:none}
 }
+
+/* ---------- logos, install tabs ---------- */
+.lg{display:block;flex:none;object-fit:contain}
+.sw b{display:flex;align-items:center;gap:.9rem}
+.sw a{align-items:center}
+#software .sw a{grid-template-columns:minmax(8rem,17.5rem) minmax(0,1fr) auto}
+.app .lg{margin-bottom:1.3rem}
+.sheet{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sheet a{padding:.7rem .7rem .6rem;font-size:.82rem}
+.sheet span{display:flex;align-items:center;gap:.45rem}
+.sheet bdi{overflow:hidden;text-overflow:ellipsis}
+.in{margin-top:1.8rem}.in .cmd,.app .in .cmd{margin-top:.6rem}
+.pk{display:flex;gap:1.1rem}
+.pk button{padding:.2rem 0;border:0;border-bottom:1.5px solid transparent;background:none;color:var(--ink3);font:500 .85rem var(--mono);cursor:pointer}
+.pk button:hover{color:var(--ink)}
+.pk button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+html[dir=rtl] .pk{justify-content:flex-end}
+@media(max-width:620px){
+  .sheet{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sheet a{padding:.5rem;font-size:.72rem}.sheet .lg{width:16px;height:16px}
+  #software .sw a{grid-template-columns:minmax(0,1fr) auto}.sw .lg{width:36px;height:36px}
+}

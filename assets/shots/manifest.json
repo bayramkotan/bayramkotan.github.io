@@ -1,6 +1,7 @@
 {
  "qubitz": [
-  "qubitz-1.webp"
+  "qubitz-1.webp",
+  "qubitz-2.webp"
  ],
  "neurz": [
   "neurz-1.webp",
@@ -10,5 +11,35 @@
   "venvstudio-1.webp",
   "venvstudio-2.webp",
   "venvstudio-3.webp"
+ ],
+ "hadronz": [
+  "hadronz-1.webp",
+  "hadronz-2.webp"
+ ],
+ "algoritmz": [
+  "algoritmz-1.webp",
+  "algoritmz-2.webp"
+ ],
+ "subnetz": [
+  "subnetz-1.webp",
+  "subnetz-2.webp"
+ ],
+ "mindz": [
+  "mindz-1.webp",
+  "mindz-2.webp"
+ ],
+ "subatomic": [
+  "subatomic-1.webp",
+  "subatomic-2.webp"
+ ],
+ "torquez": [
+  "torquez-1.webp",
+  "torquez-2.webp"
+ ],
+ "cosmicstudio": [
+  "cosmicstudio-1.webp"
+ ],
+ "isrepo": [
+  "isrepo-1.webp"
  ]
 }
