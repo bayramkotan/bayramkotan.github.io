@@ -62,6 +62,21 @@
     document.querySelectorAll('.sheet a').forEach(function(a){a.classList.toggle('off',!(b.dataset.f==='all'||a.dataset.cat===b.dataset.f))});
   })});
 
+  /* keep a linked project in place while the screenshots above it load */
+  if(document.querySelector('.app')){
+    var stop=0;
+    var settle=function(){
+      var el=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if(el&&Date.now()<stop&&Math.abs(el.getBoundingClientRect().top-76)>4)el.scrollIntoView({behavior:'instant',block:'start'});
+    };
+    var arm=function(ms){stop=Date.now()+ms;settle()};
+    ['wheel','touchstart','pointerdown','keydown'].forEach(function(n){addEventListener(n,function(){stop=0},{passive:true})});
+    if(window.ResizeObserver)new ResizeObserver(settle).observe(document.body);
+    if(location.hash)arm(6000);
+    addEventListener('load',settle);
+    addEventListener('hashchange',function(){setTimeout(function(){arm(4000)},700)});
+  }
+
   /* pip, npm or cargo */
   document.querySelectorAll('.pk button').forEach(function(b){b.addEventListener('click',function(){
     b.parentElement.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
