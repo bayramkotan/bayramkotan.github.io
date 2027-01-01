@@ -20,10 +20,6 @@
   "algoritmz-1.webp",
   "algoritmz-2.webp"
  ],
- "subnetz": [
-  "subnetz-1.webp",
-  "subnetz-2.webp"
- ],
  "mindz": [
   "mindz-1.webp",
   "mindz-2.webp"
@@ -42,5 +38,9 @@
  "isrepo": [
   "isrepo-1.webp",
   "owrep-1.webp"
+ ],
+ "netzy": [
+  "netzy-1.webp",
+  "netzy-2.webp"
  ]
 }
